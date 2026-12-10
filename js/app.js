@@ -4126,17 +4126,19 @@
   matchF=function(r){return shippingMatch(r)&&(V5.edition!=='shipping'||!shipping.selectedTag||(r.tags||[]).includes(shipping.selectedTag));};
   var shippingRenderList=renderList;
   renderList=function(){
+    var previousArea=F.area,previousGroup=G;
     if(V5.edition==='shipping'){F.area='';G='none';}
     shippingRenderList();
     if(V5.edition!=='shipping')return;
     var tagButtons='<button class="chip'+(!shipping.selectedTag?' on':'')+'" data-shipping="filter-tag" data-tag="">全部</button>';
     tagButtons+=shipping.tags.map(function(tag){return '<button class="chip'+(shipping.selectedTag===tag?' on':'')+'" data-shipping="filter-tag" data-tag="'+esc(tag)+'">'+esc(tag)+'</button>';}).join('');
     $('#shippingTagFilters').innerHTML=tagButtons;
-    if(!isCachedShip())return;
+    if(!isCachedShip()){F.area=previousArea;G=previousGroup;return;}
     var hits=ROPES.filter(matchF).sort(function(a,b){var an=a.loc.match(/\d+/),bn=b.loc.match(/\d+/);return (an?Number(an[0]):Infinity)-(bn?Number(bn[0]):Infinity)||a.loc.localeCompare(b.loc,'zh-CN',{numeric:true});});
     SEL.hits=hits.map(function(r){return r.id;});
     $('#ropeList').innerHTML=hits.length?'<div class="ilist">'+hits.map(function(r){var labels=(r.tags||[]).map(function(tag){return '<span class="pill neu">'+esc(tag)+'</span>';}).join(' ');return rowHTML(r).replace('</span></button>',(labels?'<span class="shipping-rope-tags">'+labels+'</span>':'')+'</span></button>');}).join('')+'</div>':'<div class="empty"><h3>没有符合条件的缆绳</h3></div>';
     $('#resCount').textContent=hits.length+' 根';$('#fApply').textContent='查看 '+hits.length+' 根';
+    F.area=previousArea;G=previousGroup;
   };
   function shippingOpenTags(mode){
     shipping.tagMode=mode;
