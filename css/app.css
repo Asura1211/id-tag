@@ -701,6 +701,34 @@ select.form-edit{background:white;color:var(--ink);height:48px}
 .v5-switch{display:flex;gap:4px;background:#E3EAF2;border-radius:11px;padding:4px}
 .v5-switch button{flex:1;min-height:44px;font-size:14px;font-weight:650;border-radius:8px}
 .v5-switch button.on{background:white;color:var(--navy-800);box-shadow:0 1px 3px #0a1f3815}
+.edition-picker{display:grid;gap:12px}
+.edition-picker[hidden],#loginBack[hidden]{display:none}
+.edition-option{display:flex;align-items:center;justify-content:space-between;min-height:64px;width:100%;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--navy-800);font-size:16px;font-weight:700}
+.edition-option:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+.edition-current{margin:0 0 14px;font-size:14px;font-weight:650;color:var(--ink2)}
+#editionBadge{margin-top:6px}
+.shipping-label{display:none}
+.shipping-edition .shipping-label{display:inline}
+.shipping-edition .general-label{display:none}
+.shipping-edition [data-panel="info"] .kv-row:has(#dInst),
+.shipping-edition [data-panel="info"] .kv-row:has(#dNext),
+.shipping-edition [data-panel="info"] .kv-row:has(#dRecentInfo),
+.shipping-edition #ropeSpecs .kv-row:has(#specLength){display:none}
+.shipping-only{display:none!important}
+.shipping-edition #tagGroupButton,.shipping-edition .opt-item.shipping-only{display:flex!important}
+.shipping-edition .opt-list.shipping-only{display:block!important}
+.shipping-edition #shippingTagFilters{display:flex!important}
+.shipping-edition #btnArea,.shipping-edition #btnStat,.shipping-edition #sheetFilter .fgroup:has([data-f="area"]){display:none}
+.shipping-edition #toolbar{grid-template-columns:auto auto 1fr auto}
+.shipping-field{margin:12px 0}
+.shipping-field input,.shipping-field textarea,.shipping-field select{width:100%}
+.shipping-card{margin:12px 0;padding:14px;background:white;border:1px solid var(--line);border-radius:12px}
+.shipping-card img{display:block;max-width:100%;max-height:220px;object-fit:contain;margin:8px auto}
+.shipping-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.shipping-card-actions button{min-height:40px;padding:6px 12px;border-radius:8px;background:var(--steel-soft);color:var(--navy-800)}
+.shipping-reference{display:flex;gap:10px;overflow-x:auto}
+.shipping-reference figure{flex:0 0 140px;margin:0}
+.shipping-reference img{width:140px;height:110px;object-fit:contain;background:#f6f8fb}
 .v5-login-brand{padding:14px 0 20px}.v5-login-brand h2{font-size:27px;margin:16px 0 6px;letter-spacing:-.6px}
 .v5-login-brand p,.v5-summary-heading p{font-size:14px;line-height:1.65;color:var(--ink2);margin:6px 0}
 .v5-brand-mark{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--navy-800);color:white}.v5-brand-mark .ico{width:28px;height:28px}

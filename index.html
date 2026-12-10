@@ -148,6 +148,7 @@
                 <span id="statLabel">按状态</span>
                 <svg class="ico caret"><use href="#i-down"/></svg>
               </button>
+              <button class="toolbtn shipping-only" id="tagGroupButton" data-shipping="tags">＋ 标签分组</button>
               <span class="result" id="resCount">8 根</span>
               <button class="seltext" id="btnSelect" data-act="enterselect">选择</button>
             </div>
@@ -158,6 +159,7 @@
               <button class="toolbtn" data-act="selectall" id="btnAll" style="padding:0 12px">全选</button>
             </div>
 
+            <div class="chips shipping-only" id="shippingTagFilters"></div>
             <div class="chips" id="activeChips" style="padding-top:8px"></div>
             <div id="ropeList"></div>
             <p class="hint2" style="margin:14px 4px 0;color:var(--faint)">筛选与分类条件在本次会话内保留；下拉可刷新。</p>
@@ -184,14 +186,14 @@
       <div class="kv-row"><span class="k">负责人</span><span class="v" id="dOwner">张伟</span></div>
     </div></div>
     <div class="panel" data-panel="cert"><span id="dSpec" hidden></span><div class="kv-list" id="ropeSpecs">
-      <div class="kv-row"><span class="k">缆绳名称</span><span class="v" id="specName"></span></div>
-      <div class="kv-row"><span class="k">缆绳材质</span><span class="v" id="specMaterial"></span></div>
-      <div class="kv-row"><span class="k">缆绳结构</span><span class="v" id="specStructure"></span></div>
-      <div class="kv-row"><span class="k">缆绳直径 <small>mm</small></span><span class="v num" id="specDiameter"></span></div>
-      <div class="kv-row"><span class="k">最小破断力 <small>kN</small></span><span class="v num" id="dMbl"></span></div>
-      <div class="kv-row"><span class="k">缆绳线密度 <small>g/m</small></span><span class="v num" id="specDensity"></span></div>
+      <div class="kv-row"><span class="k"><span class="general-label">缆绳名称</span><span class="shipping-label">产品名称</span></span><span class="v" id="specName"></span></div>
+      <div class="kv-row"><span class="k"><span class="general-label">缆绳材质</span><span class="shipping-label">材质</span></span><span class="v" id="specMaterial"></span></div>
+      <div class="kv-row"><span class="k"><span class="general-label">缆绳结构</span><span class="shipping-label">结构</span></span><span class="v" id="specStructure"></span></div>
+      <div class="kv-row"><span class="k"><span class="general-label">缆绳直径</span><span class="shipping-label">公称直径</span> <small>mm</small></span><span class="v num" id="specDiameter"></span></div>
+      <div class="kv-row"><span class="k"><span class="general-label">最小破断力</span><span class="shipping-label">最小断裂强力</span> <small>kN</small></span><span class="v num" id="dMbl"></span></div>
+      <div class="kv-row"><span class="k"><span class="general-label">缆绳线密度</span><span class="shipping-label">线密度</span> <small>g/m</small></span><span class="v num" id="specDensity"></span></div>
       <div class="kv-row"><span class="k">长度 <small>m</small></span><span class="v num" id="specLength"></span></div>
-    </div><div class="sec-h" style="margin-top:20px"><h2>证书下载</h2><span class="pill neu">案例资料</span></div><div id="certificateDownloads"></div></div>
+    </div><div class="sec-h" style="margin-top:20px"><h2><span class="general-label">证书下载</span><span class="shipping-label">产品证书</span></h2><span class="pill neu">案例资料</span></div><div id="certificateDownloads"></div></div>
     <div class="panel" data-panel="log"><div id="historyAwaiting" class="v11-notice" hidden></div><div id="historyAccessNote" class="v11-history-access"></div><div class="tl" id="timeline"></div></div>
   </div>
   <div class="footbar"><button class="btn primary" data-act="newrecord"><svg class="ico sm"><use href="#i-plus"/></svg>新增记录</button></div>
@@ -389,7 +391,7 @@
     <div class="card pad"><div class="usercard">
       <div class="avatar" id="meAvatar">张</div>
       <div style="flex:1;min-width:0"><div class="nm"><span id="meName">张伟</span><span class="pill ok" id="meRole">大副 · 管理员</span></div>
-      <div class="sub" id="meSub"></div></div>
+      <div class="sub" id="meSub"></div><span class="pill neu" id="editionBadge">航运版</span></div>
     </div></div>
         <div class="sec card v5-list">
       <button class="rowact" data-v12="edit-profile"><span class="lb"><svg class="ico sm"><use href="#i-edit"/></svg>编辑个人信息</span><svg class="ico sm"><use href="#i-right"/></svg></button>
@@ -421,6 +423,21 @@
 </section>
 
 
+<section class="screen" data-s="shippingrecord">
+  <div class="appbar"><button class="back" data-shipping="record-back" aria-label="返回"><svg class="ico"><use href="#i-left"/></svg></button><h1 id="shippingRecordTitle">检查记录</h1></div>
+  <div class="scroll" id="shippingRecordBody"></div>
+  <div class="footbar"><button class="btn primary" id="shippingRecordNext" data-shipping="record-next">下一步</button></div>
+</section>
+<section class="screen" data-s="shippingdamage">
+  <div class="appbar"><button class="back" data-shipping="damage-back" aria-label="返回"><svg class="ico"><use href="#i-left"/></svg></button><h1>损伤记录</h1></div>
+  <div class="scroll" id="shippingDamageBody"></div>
+  <div class="footbar"><button class="btn primary" data-shipping="damage-save">保存损伤记录</button></div>
+</section>
+<section class="screen" data-s="shippingsummary">
+  <div class="appbar"><button class="back" data-shipping="summary-back" aria-label="返回"><svg class="ico"><use href="#i-left"/></svg></button><h1>检查概览</h1></div>
+  <div class="scroll" id="shippingSummaryBody"></div>
+  <div class="footbar"><button class="btn primary" data-shipping="summary-save">保存并结束本次记录</button></div>
+</section>
 <section class="screen" data-s="summary">
   <div class="appbar"><button class="back" data-v5="back-areas" aria-label="返回区域检查"><svg class="ico"><use href="#i-left"/></svg></button><h1>检查总览与总体评估</h1><span class="pill neu" id="summaryAreaCount">5 区域</span></div>
   <div class="scroll"><div class="v5-summary-heading"><span class="pill neu" id="summaryStatus">区域记录选填</span><h2 id="summaryRope"></h2><p>查看各区域记录，再完成缆绳总体评估。</p><button class="v5-link" data-v5="jump-assessment">填写缆绳总体评估 ↓</button></div>
@@ -439,9 +456,15 @@
   <div class="footbar"><p class="save-caption">保存完整记录到本机，联网后自动提交审核</p><button class="btn primary" data-act="saverec">保存并结束本次记录</button></div>
 </section>
 <section class="screen" data-s="login">
-  <div class="appbar"><button class="back" data-nav="me" aria-label="取消切换账号"><svg class="ico"><use href="#i-left"/></svg></button><h1>切换账号</h1></div>
+  <div class="appbar"><button class="back" id="loginBack" data-edition-action="back" aria-label="返回版本选择" hidden><svg class="ico"><use href="#i-left"/></svg></button><h1>登录</h1></div>
   <div class="scroll">
-    <div class="v5-login-brand"><span class="v5-brand-mark"><svg class="ico"><use href="#i-scan"/></svg></span><h2>ID-Tag 2.0</h2><p>登录后管理你的缆绳与船舶团队</p></div>
+    <div class="v5-login-brand"><span class="v5-brand-mark"><svg class="ico"><use href="#i-scan"/></svg></span><h2>ID-Tag 2.0</h2></div>
+    <div class="edition-picker" id="editionPicker">
+      <button class="edition-option" data-edition="general">通用版<svg class="ico sm" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <button class="edition-option" data-edition="shipping">航运版<svg class="ico sm" aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+    <div id="loginMethods" hidden>
+    <p class="edition-current" id="loginEdition">航运版</p>
     <div class="v5-switch" id="loginTabs"><button class="on" data-v5="login-tab" data-mode="sms">手机号验证码</button><button data-v5="login-tab" data-mode="password">账号密码</button></div>
     <form id="loginForm" novalidate>
       <label class="field-label" for="loginId" id="loginIdLabel">手机号</label><input id="loginId" class="form-edit" autocomplete="off" inputmode="tel" placeholder="请输入手机号" maxlength="40">
@@ -450,8 +473,10 @@
       <button class="btn primary" type="submit" id="loginSubmit">登录并切换账号</button>
     </form>
     <button class="btn ghost v18-create-account" data-v18="register">创建新账户</button>
+    <button class="btn ghost" type="button" data-edition-action="guest">游客登录</button>
     <div class="v5-login-help"><b>演示账号</b><p>大副：13800000001 / chief.officer<br>船员：13800000002 / crew.zhaohai</p><p>验证码：123456　密码：IDTag2026</p>
       <div class="v5-two"><button class="btn ghost" data-v5="fill-login" data-account="admin">填入大副账号</button><button class="btn ghost" data-v5="fill-login" data-account="crew">填入船员账号</button></div>
+    </div>
     </div>
   </div>
 </section>
@@ -487,7 +512,7 @@
   <div class="footbar"><button class="btn primary" data-v16="preview-download" id="certPreviewDownload">下载原文件</button></div>
 </section>
 
-<section class="screen" data-s="register"><div class="appbar"><button class="back" data-nav="login" aria-label="返回登录"><svg class="ico"><use href="#i-left"/></svg></button><h1>创建新账户</h1></div><div class="scroll"><p class="hint2">创建后可使用手机号验证码或手机号与密码登录，再加入所属船舶团队。</p><form id="registerForm" novalidate><label class="field-label" for="regName">姓名</label><input class="form-edit" id="regName" autocomplete="name" maxlength="30"><label class="field-label" for="regPhone">手机号</label><input class="form-edit" id="regPhone" type="tel" autocomplete="tel" maxlength="11"><label class="field-label" for="regCode">验证码</label><div class="v5-code-row"><input class="form-edit" id="regCode" inputmode="numeric" maxlength="6"><button type="button" class="v5-code-btn" data-v18="register-code">获取验证码</button></div><label class="field-label" for="regPassword">设置密码（至少8位）</label><input class="form-edit" id="regPassword" type="password" autocomplete="new-password" maxlength="64"><label class="field-label" for="regConfirm">确认密码</label><input class="form-edit" id="regConfirm" type="password" autocomplete="new-password" maxlength="64"><p id="registerError" class="v5-error" role="alert" hidden></p><button class="btn primary" style="margin-top:20px" type="submit">创建并登录</button><p class="hint2">原型验证码为123456，不发送真实短信。新账户资料仅保留于当前演示会话。</p></form></div></section>
+<section class="screen" data-s="register"><div class="appbar"><button class="back" data-edition-action="return-login" aria-label="返回登录"><svg class="ico"><use href="#i-left"/></svg></button><h1>创建新账户</h1></div><div class="scroll"><p class="hint2">创建后可使用手机号验证码或手机号与密码登录，再加入所属船舶团队。</p><form id="registerForm" novalidate><label class="field-label" for="regName">姓名</label><input class="form-edit" id="regName" autocomplete="name" maxlength="30"><label class="field-label" for="regPhone">手机号</label><input class="form-edit" id="regPhone" type="tel" autocomplete="tel" maxlength="11"><label class="field-label" for="regCode">验证码</label><div class="v5-code-row"><input class="form-edit" id="regCode" inputmode="numeric" maxlength="6"><button type="button" class="v5-code-btn" data-v18="register-code">获取验证码</button></div><label class="field-label" for="regPassword">设置密码（至少8位）</label><input class="form-edit" id="regPassword" type="password" autocomplete="new-password" maxlength="64"><label class="field-label" for="regConfirm">确认密码</label><input class="form-edit" id="regConfirm" type="password" autocomplete="new-password" maxlength="64"><p id="registerError" class="v5-error" role="alert" hidden></p><button class="btn primary" style="margin-top:20px" type="submit">创建并登录</button><p class="hint2">原型验证码为123456，不发送真实短信。新账户资料仅保留于当前演示会话。</p></form></div></section>
 <section class="screen" data-s="tododetail"><div class="appbar"><button class="back" data-nav="alerts" aria-label="返回提醒"><svg class="ico"><use href="#i-left"/></svg></button><h1 id="todoDetailTitle">待办详情</h1></div><div class="scroll" id="todoDetailBody"></div><div class="footbar"><button class="btn primary" data-v18="complete-todo" id="todoDetailComplete">标记完成</button></div></section>
 
 <section class="screen" data-s="feedback"><div class="appbar"><button class="back" data-v7="help" aria-label="返回帮助与联系"><svg class="ico"><use href="#i-left"/></svg></button><h1 id="feedbackTitle">意见反馈</h1></div><div class="scroll" id="feedbackBody"></div></section>
@@ -545,6 +570,7 @@
               <svg class="ico sm chev" style="color:var(--faint)"><use href="#i-right"/></svg>
             </button>
           </div>
+          <div class="opt-list shipping-only"><button class="opt-item" data-rec="install"><span class="oc"><svg class="ico sm"><use href="#i-plus"/></svg></span><span class="lb"><b>安装记录</b><span>记录安装日期、绞车、港口、照片和维护人</span></span></button></div>
           <div class="group-label">检查</div>
           <div class="opt-list">
             <button class="opt-item" data-rec="insp1">
@@ -557,6 +583,7 @@
               <span class="lb"><b>详细检查</b><span>每 1,000 h / 例行 · 含直径、断丝等量化指标</span></span>
               <svg class="ico sm chev" style="color:var(--faint)"><use href="#i-right"/></svg>
             </button>
+            <button class="opt-item shipping-only" data-rec="other"><span class="oc"><svg class="ico sm"><use href="#i-check"/></svg></span><span class="lb"><b>其他检查</b><span>记录其他检查情况</span></span></button>
           </div>
           <div class="group-label">维护</div>
           <div class="opt-list">
@@ -726,6 +753,7 @@
           <p class="hint2">移动会把缆绳改到目标区域，具体缆位在档案中确认；编号、证书与历史记录全部保留。</p>
         </div>
       </div>
+      <div class="sheet" id="shippingTagSheet"><div class="handle"></div><div class="sh-head"><h3 id="shippingTagTitle">标签分组</h3></div><div class="sh-body"><label class="field-label" for="shippingTagName">新建标签</label><div class="v5-code-row"><input class="form-edit" id="shippingTagName" maxlength="30" placeholder="输入标签名称"><button class="v5-code-btn" data-shipping="create-tag">添加</button></div><p class="hint2" id="shippingTagHint"></p><div class="opt-list" id="shippingTagList"></div></div></div>
 
       <!-- 添加缆绳 -->
       <div class="sheet" id="sheetAdd">
